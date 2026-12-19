@@ -2,22 +2,25 @@
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HỆ THỐNG HEAD TRUNG HÙNG – Honda Chính Hãng</title>
-    <link
-      rel="icon"
-      href="/sanphamxemay/image/banner/Logo_HEAD.png"
-      type="image/x-icon"
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
+    <title>Hệ thống HEAD Trung Hùng – Honda chính hãng</title>
+    <meta
+      name="description"
+      content="Mua xe máy Honda chính hãng, bảo dưỡng, phụ tùng và lái xe an toàn tại Hệ thống HEAD Trung Hùng – Gia Lai, Hà Nội, Sơn La."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/sanphamxemay/image/banner/Logo_HEAD.png" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,800&family=Barlow:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <!-- Google tag (gtag.js) -->
     <script
       async
       src="https://www.googletagmanager.com/gtag/js?id=G-G4PSCX8Q0Q"
@@ -28,29 +31,19 @@
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
-
       gtag("config", "G-G4PSCX8Q0Q");
     </script>
     <style>
-      /* ============================================================
-       TOKENS
-    ============================================================ */
       :root {
         --red: #cc0000;
-        --red-dark: #990000;
-        --red-glow: rgba(204, 0, 0, 0.35);
-        --ink: #080809;
-        --white: #ffffff;
-        --cream: #f5f3f0;
-        --muted: rgba(255, 255, 255, 0.42);
-        --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        --snap: cubic-bezier(0.16, 1, 0.3, 1);
-        --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        --red2: #e61e1e;
+        --dark: #8c0000;
+        --bg: #fff;
+        --ink: #17171c;
+        --mut: #6b6b75;
+        --line: rgba(204, 0, 0, 0.14);
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
       }
-
-      /* ============================================================
-       RESET
-    ============================================================ */
       *,
       *::before,
       *::after {
@@ -58,1405 +51,1051 @@
         padding: 0;
         box-sizing: border-box;
       }
+      html,
+      body {
+        height: 100%;
+      }
       html {
-        font-size: 62.5%;
+        -webkit-text-size-adjust: 100%;
       }
       body {
-        font-family: "Barlow", sans-serif;
-        background: var(--ink);
-        color: var(--white);
+        font-family: "Barlow", system-ui, sans-serif;
+        color: var(--ink);
+        line-height: 1.5;
         overflow: hidden;
-        height: 100vh;
-        height: 100dvh;
-        -webkit-font-smoothing: antialiased;
-        cursor: none;
-      }
-      a {
-        text-decoration: none;
-        color: inherit;
-      }
-
-      /* ============================================================
-       CUSTOM CURSOR
-    ============================================================ */
-      .cursor {
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 9999;
-        pointer-events: none;
-        mix-blend-mode: difference;
-      }
-      .cursor-dot {
-        width: 8px;
-        height: 8px;
-        background: var(--white);
-        border-radius: 50%;
-        position: absolute;
-        transform: translate(-50%, -50%);
-        transition:
-          width 0.25s,
-          height 0.25s,
-          background 0.25s;
-      }
-      .cursor-ring {
-        width: 36px;
-        height: 36px;
-        border: 1.5px solid rgba(255, 255, 255, 0.5);
-        border-radius: 50%;
-        position: absolute;
-        transform: translate(-50%, -50%);
-        transition:
-          width 0.4s var(--ease),
-          height 0.4s var(--ease),
-          border-color 0.3s;
-      }
-      body.hovering .cursor-dot {
-        width: 12px;
-        height: 12px;
-        background: var(--red);
-      }
-      body.hovering .cursor-ring {
-        width: 56px;
-        height: 56px;
-        border-color: var(--red);
-      }
-
-      /* ============================================================
-       PRELOADER
-    ============================================================ */
-      .preloader {
-        position: fixed;
-        inset: 0;
-        z-index: 1000;
-        background: var(--ink);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 3rem;
-        transition:
-          opacity 0.8s var(--ease),
-          visibility 0.8s;
-      }
-      .preloader.done {
-        opacity: 0;
-        visibility: hidden;
-      }
-      .pl-logo {
-        display: flex;
-        align-items: center;
-        gap: 1.4rem;
-        opacity: 0;
-        transform: translateY(10px);
-        animation: plFadeIn 0.7s var(--snap) 0.3s forwards;
-      }
-      .pl-logo-img {
-        width: 48px;
-        height: 48px;
-        object-fit: contain;
-      }
-      .pl-brand {
-        font-family: "Barlow Condensed", sans-serif;
-        font-size: 2.2rem;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        line-height: 1;
-      }
-      .pl-brand small {
-        display: block;
-        font-size: 1rem;
-        font-weight: 500;
-        letter-spacing: 0.14em;
-        color: rgba(255, 255, 255, 0.35);
-        margin-top: 0.3rem;
-      }
-      .pl-bar-wrap {
-        width: 220px;
-        height: 1px;
-        background: rgba(255, 255, 255, 0.1);
-        overflow: hidden;
-        opacity: 0;
-        animation: plFadeIn 0.5s ease 0.6s forwards;
-      }
-      .pl-bar {
-        height: 100%;
-        width: 0;
-        background: var(--red);
-        animation: plLoad 1.4s var(--ease) 0.7s forwards;
-      }
-      .pl-pct {
-        font-family: "Barlow Condensed", sans-serif;
-        font-size: 1.1rem;
-        font-weight: 600;
-        letter-spacing: 0.25em;
-        color: rgba(255, 255, 255, 0.28);
-        opacity: 0;
-        animation: plFadeIn 0.5s ease 0.7s forwards;
-      }
-      @keyframes plLoad {
-        to {
-          width: 100%;
-        }
-      }
-      @keyframes plFadeIn {
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-
-      /* ============================================================
-       BACKGROUND VIDEO / LAYERS
-    ============================================================ */
-      .bg-layer {
-        position: fixed;
-        inset: 0;
-        z-index: 0;
-        overflow: hidden;
-      }
-
-      /* Animated gradient mesh background */
-      .bg-mesh {
-        position: absolute;
-        inset: -20%;
         background:
           radial-gradient(
-            ellipse 80% 60% at 20% 50%,
-            rgba(204, 0, 0, 0.18) 0%,
-            transparent 60%
+            ellipse 60% 50% at 88% 0,
+            rgba(230, 30, 30, 0.13),
+            transparent 70%
           ),
           radial-gradient(
-            ellipse 60% 80% at 80% 20%,
-            rgba(204, 0, 0, 0.08) 0%,
-            transparent 55%
+            ellipse 50% 40% at 0 100%,
+            rgba(204, 0, 0, 0.08),
+            transparent 70%
           ),
-          radial-gradient(
-            ellipse 100% 100% at 50% 100%,
-            rgba(204, 0, 0, 0.12) 0%,
-            transparent 50%
-          ),
-          #080809;
-        animation: meshDrift 12s ease-in-out infinite alternate;
+          var(--bg);
       }
-      @keyframes meshDrift {
-        0% {
-          transform: scale(1) translate(0, 0) rotate(0deg);
-        }
-        100% {
-          transform: scale(1.08) translate(1%, -1%) rotate(0.5deg);
-        }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      :focus-visible {
+        outline: 2px solid var(--red);
+        outline-offset: 3px;
       }
 
-      /* Grid lines overlay */
-      .bg-grid {
-        position: absolute;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-          linear-gradient(
-            90deg,
-            rgba(255, 255, 255, 0.025) 1px,
-            transparent 1px
-          );
-        background-size: 80px 80px;
-        mask-image: radial-gradient(
-          ellipse 80% 80% at 50% 50%,
-          black,
-          transparent
-        );
-      }
-
-      /* Diagonal slash accent */
-      .bg-slash {
-        position: absolute;
-        inset: 0;
-        overflow: hidden;
-        pointer-events: none;
-      }
-      .bg-slash::before {
-        content: "";
-        position: absolute;
-        top: -10%;
-        left: -5%;
-        right: 60%;
-        bottom: -10%;
-        background: linear-gradient(
-          105deg,
-          rgba(204, 0, 0, 0.1) 0%,
-          transparent 60%
-        );
-        transform: skewX(-12deg);
-      }
-      .bg-slash::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        width: 4px;
-        background: linear-gradient(
-          to bottom,
-          transparent,
-          var(--red),
-          transparent
-        );
-        opacity: 0.6;
-      }
-
-      /* Noise grain */
-      .bg-noise {
-        position: absolute;
-        inset: 0;
-        opacity: 0.04;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-        background-size: 200px 200px;
-        animation: grainShift 0.5s steps(1) infinite;
-      }
-      @keyframes grainShift {
-        0% {
-          transform: translate(0, 0);
-        }
-        25% {
-          transform: translate(-2%, -1%);
-        }
-        50% {
-          transform: translate(1%, 2%);
-        }
-        75% {
-          transform: translate(-1%, 1%);
-        }
-        100% {
-          transform: translate(2%, -2%);
-        }
-      }
-
-      /* Floating particles */
-      .particles {
-        position: absolute;
-        inset: 0;
-        overflow: hidden;
-      }
-      .p-dot {
-        position: absolute;
-        border-radius: 50%;
-        animation: pFloat linear infinite;
-        opacity: 0;
-      }
-      @keyframes pFloat {
-        0% {
-          transform: translateY(0) scale(1);
-          opacity: 0;
-        }
-        10% {
-          opacity: 1;
-        }
-        90% {
-          opacity: 1;
-        }
-        100% {
-          transform: translateY(-100vh) scale(0.5);
-          opacity: 0;
-        }
-      }
-
-      /* ============================================================
-       MAIN LAYOUT
-    ============================================================ */
-      .page {
-        position: relative;
-        z-index: 10;
-        height: 100vh;
-        height: 100dvh;
-        display: grid;
-        grid-template-rows: auto 1fr auto;
-        grid-template-columns: 1fr;
-        opacity: 0;
-        transition: opacity 1s ease 0.1s;
-      }
-      .page.visible {
-        opacity: 1;
-      }
-
-      /* ============================================================
-       HEADER BAR
-    ============================================================ */
-      .top-bar {
+      /* header */
+      header {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 50;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 2.2rem 5rem;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        backdrop-filter: blur(2px);
-        animation: slideDown 0.8s var(--snap) 2.2s both;
+        gap: 16px;
+        height: calc(72px + env(safe-area-inset-top));
+        padding: env(safe-area-inset-top) clamp(16px, 3vw, 40px) 0;
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--line);
       }
-      @keyframes slideDown {
-        from {
-          opacity: 0;
-          transform: translateY(-20px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
+      header::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        height: 3px;
+        width: clamp(80px, 14vw, 200px);
+        background: linear-gradient(
+          90deg,
+          var(--red),
+          var(--red2),
+          transparent
+        );
       }
-
-      /* Logo */
       .logo {
         display: flex;
         align-items: center;
-        gap: 1.5rem;
-        cursor: pointer;
+        gap: 12px;
+        min-width: 0;
       }
-      .logo-img {
+      .logo img {
         width: 42px;
         height: 42px;
         object-fit: contain;
+        flex: none;
       }
-      .logo-text {
-        line-height: 1;
-      }
-      .logo-main {
+      .logo b {
         font-family: "Barlow Condensed", sans-serif;
-        font-size: 1.9rem;
+        font-size: 22px;
         font-weight: 800;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
+        line-height: 1;
         display: block;
-      }
-      .logo-main span {
-        color: var(--red);
-      }
-      .logo-sub {
-        font-size: 0.9rem;
-        font-weight: 400;
-        letter-spacing: 0.1em;
-        color: rgba(255, 255, 255, 0.3);
-        text-transform: uppercase;
-        display: block;
-        margin-top: 0.3rem;
-      }
-
-      /* Top nav links */
-      .top-links {
-        display: flex;
-        gap: 3.5rem;
-        list-style: none;
-        align-items: center;
-      }
-      .top-links a {
-        font-family: "Barlow Condensed", sans-serif;
-        font-size: 1.4rem;
-        font-weight: 600;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.4);
-        transition: color 0.25s;
-        position: relative;
-        padding-bottom: 0.2rem;
-      }
-      .top-links a::after {
-        content: "";
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 1px;
-        background: var(--red);
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.3s var(--ease);
-      }
-      .top-links a:hover {
-        color: rgba(255, 255, 255, 0.9);
-      }
-      .top-links a:hover::after {
-        transform: scaleX(1);
-      }
-
-      .top-cta {
-        background: var(--red);
-        color: #fff;
-        font-family: "Barlow Condensed", sans-serif;
-        font-size: 1.4rem;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        padding: 0.9rem 2.4rem;
-        border-radius: 6px;
-        display: flex;
-        align-items: center;
-        gap: 0.8rem;
-        transition: all 0.3s;
-      }
-      .top-cta:hover {
-        background: var(--red-dark);
-        box-shadow: 0 6px 24px var(--red-glow);
-        transform: translateY(-2px);
-      }
-
-      /* ============================================================
-       HERO CONTENT
-    ============================================================ */
-      .hero {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        align-items: center;
-        padding: 0 5rem;
-        gap: 4rem;
-        position: relative;
-      }
-
-      /* LEFT — text block */
-      .hero-left {
-        position: relative;
-        z-index: 2;
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 1.2rem;
-        font-family: "Barlow Condensed", sans-serif;
-        font-size: 1.2rem;
-        font-weight: 700;
-        letter-spacing: 0.32em;
-        text-transform: uppercase;
-        color: var(--red);
-        margin-bottom: 2.4rem;
-        opacity: 0;
-        animation: fadeUp 0.7s var(--snap) 2.6s both;
-      }
-      .eyebrow::before {
-        content: "";
-        width: 30px;
-        height: 2px;
-        background: var(--red);
-      }
-
-      .hero-title {
-        font-family: "Barlow Condensed", sans-serif;
-        font-weight: 900;
-        line-height: 0.85;
-        letter-spacing: 0.01em;
-        text-transform: uppercase;
-        font-size: clamp(8rem, 12vw, 15rem);
-        margin-bottom: 3rem;
-      }
-      .hero-title .line {
-        display: block;
-        overflow: hidden;
-      }
-      .hero-title .line span {
-        display: block;
-        opacity: 0;
-        transform: translateY(105%);
-      }
-      .hero-title .line:nth-child(1) span {
-        animation: lineUp 0.85s var(--snap) 2.8s both;
-      }
-      .hero-title .line:nth-child(2) span {
-        animation: lineUp 0.85s var(--snap) 3s both;
-      }
-      .hero-title .line:nth-child(3) span {
-        animation: lineUp 0.85s var(--snap) 3.2s both;
-      }
-      .hero-title .accent {
-        color: var(--red);
-      }
-
-      .hero-desc {
-        font-size: 1.6rem;
-        line-height: 1.75;
-        color: rgba(255, 255, 255, 0.45);
-        max-width: 440px;
-        font-weight: 400;
-        margin-bottom: 4rem;
-        opacity: 0;
-        animation: fadeUp 0.7s var(--snap) 3.4s both;
-      }
-
-      .hero-actions {
-        display: flex;
-        align-items: center;
-        gap: 2rem;
-        flex-wrap: wrap;
-        opacity: 0;
-        animation: fadeUp 0.7s var(--snap) 3.6s both;
-      }
-      .btn-primary {
-        background: var(--red);
-        color: #fff;
-        font-family: "Barlow Condensed", sans-serif;
-        font-size: 1.6rem;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        padding: 1.5rem 3.8rem;
-        border-radius: 7px;
-        display: inline-flex;
-        align-items: center;
-        gap: 1.2rem;
-        transition: all 0.32s;
-        position: relative;
-        overflow: hidden;
-      }
-      .btn-primary::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: rgba(255, 255, 255, 0.08);
-        transform: translateX(-101%);
-        transition: transform 0.4s var(--ease);
-      }
-      .btn-primary:hover::before {
-        transform: translateX(0);
-      }
-      .btn-primary:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 36px var(--red-glow);
-      }
-      .btn-primary i {
-        transition: transform 0.3s;
-      }
-      .btn-primary:hover i {
-        transform: translateX(6px);
-      }
-
-      .btn-ghost {
-        color: rgba(255, 255, 255, 0.65);
-        font-family: "Barlow Condensed", sans-serif;
-        font-size: 1.5rem;
-        font-weight: 600;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        display: inline-flex;
-        align-items: center;
-        gap: 1rem;
-        border-bottom: 1.5px solid rgba(255, 255, 255, 0.18);
-        padding-bottom: 0.3rem;
-        transition: all 0.25s;
-      }
-      .btn-ghost:hover {
-        color: #fff;
-        border-bottom-color: rgba(255, 255, 255, 0.6);
-        gap: 1.6rem;
-      }
-
-      /* ============================================================
-       RIGHT — visual panel
-    ============================================================ */
-      .hero-right {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        opacity: 0;
-        animation: fadeIn 1.2s var(--ease) 3s both;
-      }
-
-      /* Big rotating ring */
-      .ring-wrap {
-        position: relative;
-        width: min(480px, 44vw);
-        aspect-ratio: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .ring {
-        position: absolute;
-        inset: 0;
-        border-radius: 50%;
-        border: 1px solid rgba(255, 255, 255, 0.06);
-      }
-      .ring-1 {
-        animation: spinCW 28s linear infinite;
-      }
-      .ring-2 {
-        inset: 8%;
-        border-color: rgba(204, 0, 0, 0.14);
-        border-width: 1.5px;
-        animation: spinCCW 18s linear infinite;
-      }
-      .ring-3 {
-        inset: 18%;
-        animation: spinCW 36s linear infinite;
-      }
-
-      /* Tick marks on outer ring */
-      .ring-1::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 8px;
-        height: 8px;
-        background: var(--red);
-        border-radius: 50%;
-        box-shadow: 0 0 12px var(--red-glow);
-      }
-      @keyframes spinCW {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-      @keyframes spinCCW {
-        to {
-          transform: rotate(-360deg);
-        }
-      }
-
-      /* Center Honda logo display */
-      .logo-center {
-        position: relative;
-        z-index: 2;
-        width: 52%;
-        aspect-ratio: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 1.2rem;
-        background: rgba(255, 255, 255, 0.03);
-        border-radius: 50%;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        backdrop-filter: blur(20px);
-      }
-      .logo-center img {
-        width: 58%;
-        height: auto;
-        object-fit: contain;
-        filter: brightness(1.2);
-      }
-      .logo-center-text {
-        font-family: "Barlow Condensed", sans-serif;
-        font-size: 1.1rem;
-        font-weight: 700;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.3);
-      }
-
-      /* Floating stat badges */
-      .badge {
-        position: absolute;
-        z-index: 3;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 14px;
-        padding: 1.2rem 1.8rem;
-        backdrop-filter: blur(16px);
         white-space: nowrap;
       }
-      .badge-num {
-        font-family: "Barlow Condensed", sans-serif;
-        font-size: 2.8rem;
-        font-weight: 800;
-        letter-spacing: 0.04em;
-        line-height: 1;
-        display: block;
-        color: #fff;
-      }
-      .badge-num em {
+      .logo b em {
         color: var(--red);
         font-style: normal;
       }
-      .badge-label {
-        font-size: 1.1rem;
-        color: rgba(255, 255, 255, 0.35);
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        font-weight: 500;
+      .logo small {
         display: block;
-        margin-top: 0.2rem;
+        font-size: 11px;
+        color: var(--mut);
+        line-height: 1.2;
+        margin-top: 3px;
       }
-      .badge-1 {
-        top: 8%;
-        right: -4%;
-        animation: badgeFloat 5s ease-in-out infinite;
-      }
-      .badge-2 {
-        bottom: 12%;
-        left: -6%;
-        animation: badgeFloat 6s ease-in-out 1.5s infinite;
-      }
-      .badge-3 {
-        top: 48%;
-        right: -8%;
-        animation: badgeFloat 4.5s ease-in-out 0.8s infinite;
-      }
-      @keyframes badgeFloat {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-8px);
-        }
-      }
-
-      /* Dot decorations */
-      .dot-grid {
-        position: absolute;
-        bottom: -2%;
-        left: -4%;
-        display: grid;
-        grid-template-columns: repeat(6, 1fr);
-        gap: 8px;
-        opacity: 0.18;
-      }
-      .dot-grid span {
-        width: 3px;
-        height: 3px;
+      .burger {
+        flex: none;
+        width: 48px;
+        height: 48px;
+        border: 1.5px solid var(--red);
         background: #fff;
-        border-radius: 50%;
+        border-radius: 12px;
+        cursor: pointer;
+        display: grid;
+        place-content: center;
+        gap: 6px;
+        transition: 0.3s var(--ease);
+      }
+      .burger span {
         display: block;
+        width: 22px;
+        height: 2.5px;
+        background: var(--red);
+        border-radius: 2px;
+        transition: 0.35s var(--ease);
+      }
+      .burger:hover {
+        background: var(--red);
+        box-shadow: 0 8px 20px rgba(204, 0, 0, 0.3);
+      }
+      .burger:hover span {
+        background: #fff;
+      }
+      .burger:hover span:nth-child(2) {
+        transform: scaleX(0.55);
       }
 
-      /* ============================================================
-       BOTTOM BAR
-    ============================================================ */
-      .bottom-bar {
+      /* menu toàn màn hình */
+      .drawer {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(16px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 90px clamp(24px, 8vw, 120px) 40px;
+        overflow-y: auto;
+        clip-path: circle(0 at calc(100% - 48px) 48px);
+        visibility: hidden;
+        transition:
+          clip-path 0.7s var(--ease),
+          visibility 0.7s;
+      }
+      .drawer.open {
+        clip-path: circle(150% at calc(100% - 48px) 48px);
+        visibility: visible;
+      }
+      .drawer ul {
+        list-style: none;
+      }
+      .drawer li {
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+      }
+      .drawer li a {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 2rem 5rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.06);
-        opacity: 0;
-        animation: fadeUp 0.6s ease 3.8s both;
-      }
-
-      .contact-strip {
-        display: flex;
-        gap: 3.5rem;
-      }
-      .contact-item {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        font-size: 1.3rem;
-        color: rgba(255, 255, 255, 0.35);
-        transition: color 0.25s;
-      }
-      .contact-item:hover {
-        color: rgba(255, 255, 255, 0.75);
-      }
-      .contact-item i {
-        color: var(--red);
-        font-size: 1.2rem;
-      }
-      .contact-item a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      /* Social icons */
-      .socials {
-        display: flex;
-        gap: 1rem;
-      }
-      .soc {
-        width: 36px;
-        height: 36px;
-        border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.3rem;
-        color: rgba(255, 255, 255, 0.35);
-        transition: all 0.25s;
-        text-decoration: none;
-      }
-      .soc:hover {
-        background: var(--red);
-        border-color: var(--red);
-        color: #fff;
-        transform: translateY(-2px);
-      }
-
-      /* Scroll hint */
-      .scroll-hint {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
+        padding: 14px 0;
         font-family: "Barlow Condensed", sans-serif;
-        font-size: 1.1rem;
-        font-weight: 600;
-        letter-spacing: 0.2em;
+        font-weight: 800;
         text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.22);
+        font-size: clamp(30px, 6vw, 56px);
+        line-height: 1;
+        transform: translateY(110%);
+        transition:
+          transform 0.7s var(--ease),
+          color 0.3s,
+          padding 0.3s;
       }
-      .scroll-line {
-        width: 40px;
-        height: 1px;
-        background: rgba(255, 255, 255, 0.14);
+      .drawer.open li a {
+        transform: none;
+      }
+      .drawer.open li:nth-child(2) a {
+        transition-delay: 0.05s;
+      }
+      .drawer.open li:nth-child(3) a {
+        transition-delay: 0.1s;
+      }
+      .drawer.open li:nth-child(4) a {
+        transition-delay: 0.15s;
+      }
+      .drawer.open li:nth-child(5) a {
+        transition-delay: 0.2s;
+      }
+      .drawer.open li:nth-child(6) a {
+        transition-delay: 0.25s;
+      }
+      .drawer.open li:nth-child(7) a {
+        transition-delay: 0.3s;
+      }
+      .drawer li a:hover {
+        color: var(--red);
+        padding-left: 14px;
+      }
+      .drawer li a i {
+        font-size: 0.5em;
+        color: var(--red);
+        opacity: 0.6;
+      }
+      .drawer .hot {
+        margin-top: 28px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        align-self: flex-start;
+        padding: 14px 26px;
+        border-radius: 10px;
+        background: var(--red);
+        color: #fff;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700;
+        font-size: 20px;
+        letter-spacing: 0.06em;
+        box-shadow: 0 10px 26px rgba(204, 0, 0, 0.35);
+      }
+
+      /* nút đóng X – nằm đúng vị trí nút 3 gạch */
+      .close {
+        position: fixed;
+        top: calc(12px + env(safe-area-inset-top));
+        right: clamp(16px, 3vw, 40px);
+        width: 48px;
+        height: 48px;
+        border: 1.5px solid var(--red);
+        background: #fff;
+        border-radius: 12px;
+        cursor: pointer;
+        opacity: 0;
+        transform: scale(0.3) rotate(-180deg);
+        transition:
+          transform 0.7s var(--ease),
+          opacity 0.3s,
+          background 0.3s,
+          box-shadow 0.3s;
+      }
+      .close span {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 24px;
+        height: 2.5px;
+        margin: -1.25px 0 0 -12px;
+        background: var(--red);
+        border-radius: 2px;
+        transform: rotate(45deg) scaleX(0);
+        transition:
+          transform 0.5s var(--ease),
+          background 0.3s;
+      }
+      .close span:nth-child(2) {
+        transform: rotate(-45deg) scaleX(0);
+      }
+      .close::after {
+        content: "";
+        position: absolute;
+        inset: -1.5px;
+        border-radius: 12px;
+        border: 1.5px solid var(--red);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .drawer.open .close {
+        opacity: 1;
+        transform: none;
+        transition-delay: 0.2s;
+      }
+      .drawer.open .close span:nth-child(1) {
+        transform: rotate(45deg) scaleX(1);
+        transition-delay: 0.45s;
+      }
+      .drawer.open .close span:nth-child(2) {
+        transform: rotate(-45deg) scaleX(1);
+        transition-delay: 0.55s;
+      }
+      .drawer.open .close::after {
+        animation: ring 2.2s 1.2s ease-out infinite;
+      }
+      @keyframes ring {
+        0% {
+          opacity: 0.7;
+          transform: scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(1.7);
+        }
+      }
+      .drawer.open .close:hover {
+        transform: rotate(90deg) scale(1.08);
+        background: var(--red);
+        box-shadow: 0 10px 24px rgba(204, 0, 0, 0.4);
+        transition-delay: 0s;
+      }
+      .drawer.open .close:hover span {
+        background: #fff;
+        transition-delay: 0s;
+      }
+      .drawer.open .close:active {
+        transform: rotate(90deg) scale(0.9);
+      }
+
+      /* 5 ảnh */
+      main {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: calc(90px + env(safe-area-inset-top)) clamp(12px, 2.4vw, 32px)
+          calc(20px + env(safe-area-inset-bottom));
+      }
+      .gallery {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        gap: clamp(8px, 1.2vw, 16px);
+      }
+      .ph {
         position: relative;
+        flex: 1 1 0;
+        min-width: 0;
+        border-radius: 22px;
         overflow: hidden;
+        background: linear-gradient(150deg, var(--red2), var(--dark));
+        box-shadow:
+          0 18px 40px rgba(204, 0, 0, 0.18),
+          0 2px 8px rgba(0, 0, 0, 0.08);
+        transition:
+          flex-grow 0.7s var(--ease),
+          box-shadow 0.5s;
+        opacity: 0;
+        transform: translateY(50px);
+        animation: rise 0.9s var(--ease) forwards;
+        animation-delay: calc(var(--i) * 0.1s + 0.15s);
       }
-      .scroll-line::after {
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .ph picture,
+      .ph img,
+      .ph video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .ph img,
+      .ph video {
+        object-fit: cover;
+      }
+      .ph img {
+        transform: scale(1.08);
+        transition:
+          transform 1.2s var(--ease),
+          filter 0.6s;
+      }
+      .ph video {
+        z-index: 1;
+        opacity: 0;
+        transition: opacity 0.6s;
+        background: #000;
+      }
+      .ph.playing video {
+        opacity: 1;
+      }
+      .ph::after {
         content: "";
         position: absolute;
         inset: 0;
-        background: var(--red);
-        animation: scrollPulse 2s ease-in-out infinite;
+        z-index: 2;
+        background: linear-gradient(
+          180deg,
+          transparent 40%,
+          rgba(90, 0, 0, 0.82)
+        );
+        pointer-events: none;
       }
-      @keyframes scrollPulse {
-        0% {
-          transform: translateX(-100%);
-        }
-        100% {
-          transform: translateX(100%);
-        }
-      }
-
-      /* ============================================================
-       ENTER OVERLAY (click to enter)
-    ============================================================ */
-      .enter-overlay {
-        position: fixed;
+      .ph::before {
+        content: "";
+        position: absolute;
         inset: 0;
-        z-index: 900;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        background: rgba(8, 8, 9, 0);
+        z-index: 2;
         pointer-events: none;
-        transition: opacity 0.5s ease;
+        background: linear-gradient(
+          115deg,
+          transparent 40%,
+          rgba(255, 255, 255, 0.35) 50%,
+          transparent 60%
+        );
+        transform: translateX(-130%);
+        transition: transform 1s var(--ease);
       }
-      .enter-overlay.ready {
-        pointer-events: all;
+      .fb {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-size: clamp(46px, 7vw, 100px);
+        color: rgba(255, 255, 255, 0.9);
       }
-      .enter-overlay.gone {
-        opacity: 0;
-        pointer-events: none;
+      .ph.noimg picture {
+        display: none;
       }
-      .enter-btn {
-        cursor: none;
-        background: transparent;
-        border: 1.5px solid rgba(255, 255, 255, 0.18);
-        color: rgba(255, 255, 255, 0.6);
-        font-family: "Barlow Condensed", sans-serif;
-        font-size: 1.4rem;
-        font-weight: 700;
-        letter-spacing: 0.28em;
-        text-transform: uppercase;
-        padding: 1.4rem 4rem;
-        border-radius: 6px;
-        display: flex;
-        align-items: center;
-        gap: 1.2rem;
-        opacity: 0;
-        transition: all 0.3s;
-      }
-      .enter-btn.show {
-        opacity: 1;
-      }
-      .enter-btn:hover {
-        background: rgba(255, 255, 255, 0.06);
+      .cap {
+        position: absolute;
+        z-index: 3;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: clamp(14px, 1.8vw, 26px);
         color: #fff;
       }
-      /* We hide this — navigation is automatic */
+      .cap em {
+        display: block;
+        font-style: normal;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 900;
+        font-size: clamp(30px, 3.6vw, 58px);
+        line-height: 1;
+        opacity: 0.9;
+      }
 
-      /* ============================================================
-       CATEGORY CARDS — bottom floating row
-    ============================================================ */
-      .cat-row {
+      .cap em {
+        position: relative;
+      }
+      .cap em .n {
+        display: inline-block;
+        transition:
+          opacity 0.35s var(--ease),
+          transform 0.5s var(--ease);
+      }
+      .pls {
         position: absolute;
-        bottom: 0;
+        left: 0.04em;
+        top: 50%;
+        width: 0.72em;
+        height: 0.72em;
+        margin-top: -0.36em;
+        opacity: 0;
+        transform: scale(0.3) rotate(-90deg);
+        pointer-events: none;
+      }
+      .pls::before,
+      .pls::after {
+        content: "";
+        position: absolute;
         left: 0;
         right: 0;
-        z-index: 20;
-        display: flex;
-        gap: 0;
+        top: 50%;
+        height: 0.13em;
+        margin-top: -0.065em;
+        background: #fff;
+        border-radius: 2px;
+      }
+      .pls::after {
+        transform: rotate(90deg);
+      }
+      .ph:hover .cap em .n,
+      .ph:focus-visible .cap em .n {
+        opacity: 0;
+        transform: translateY(-35%) scale(0.6);
+      }
+      .ph:hover .pls,
+      .ph:focus-visible .pls {
+        opacity: 1;
+        transform: none;
+        animation: plusSpin 0.9s var(--ease);
+      }
+      @keyframes plusSpin {
+        0% {
+          transform: scale(0.3) rotate(-90deg);
+        }
+        55% {
+          transform: scale(1.15) rotate(200deg);
+        }
+        100% {
+          transform: scale(1) rotate(360deg);
+        }
+      }
+      .cap b {
+        display: block;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 800;
+        text-transform: uppercase;
+        font-size: clamp(20px, 2.1vw, 34px);
+        line-height: 1;
+        margin-top: 6px;
+      }
+      .cap small {
+        display: block;
+        margin-top: 10px;
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 14px;
+        max-height: 0;
+        opacity: 0;
         overflow: hidden;
-        height: 0; /* hidden by default on landing */
+        transition:
+          max-height 0.5s var(--ease),
+          opacity 0.5s;
       }
-
-      /* ============================================================
-       MOBILE ADJUSTMENTS
-    ============================================================ */
-      .mob-nav-bar {
-        display: none;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        background: rgba(8, 8, 9, 0.95);
-        backdrop-filter: blur(16px);
-        border-top: 1px solid rgba(255, 255, 255, 0.07);
-        padding: 0.8rem 0;
-        z-index: 400;
-      }
-      .mnb {
-        display: flex;
-        justify-content: space-around;
-      }
-      .mnb-a {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.4rem;
-        color: rgba(255, 255, 255, 0.32);
-        text-decoration: none;
-        padding: 0.5rem 1.2rem;
-        transition: color 0.2s;
-      }
-      .mnb-a:hover {
+      .go {
+        position: absolute;
+        z-index: 3;
+        top: 14px;
+        right: 14px;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #fff;
         color: var(--red);
+        display: grid;
+        place-items: center;
+        font-size: 15px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        transition: 0.4s var(--ease);
       }
-      .mnb-a i {
-        font-size: 1.8rem;
+      .pl {
+        position: absolute;
+        z-index: 3;
+        top: 14px;
+        left: 14px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        padding-left: 2px;
+        transition: opacity 0.4s;
       }
-      .mnb-a span {
-        font-size: 0.9rem;
-        font-weight: 600;
-        letter-spacing: 0.04em;
+      .ph.playing .pl {
+        opacity: 0;
+      }
+      .ph:hover .go {
+        background: var(--red);
+        color: #fff;
+        transform: rotate(-45deg) scale(1.1);
+      }
+      .ph:hover img {
+        transform: scale(1);
+        filter: saturate(1.1);
+      }
+      .ph:hover::before {
+        transform: translateX(130%);
+      }
+      .ph:hover {
+        box-shadow: 0 28px 60px rgba(204, 0, 0, 0.35);
       }
 
-      /* ============================================================
-       KEYFRAMES UTILITIES
-    ============================================================ */
-      @keyframes fadeUp {
-        from {
-          opacity: 0;
-          transform: translateY(22px);
+      @media (hover: hover) and (pointer: fine) and (min-width: 1001px) {
+        .gallery:hover .ph {
+          flex-grow: 0.8;
         }
-        to {
-          opacity: 1;
-          transform: none;
+        .gallery .ph:hover {
+          flex-grow: 2.6;
         }
-      }
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-        }
-        to {
+        .ph:hover small {
+          max-height: 30px;
           opacity: 1;
         }
       }
-      @keyframes lineUp {
-        from {
-          opacity: 1;
-          transform: translateY(105%);
+      @media (max-width: 1000px) {
+        .ph {
+          border-radius: 16px;
         }
-        to {
-          opacity: 1;
-          transform: none;
+        .cap small {
+          display: none;
+        }
+        .logo small {
+          display: none;
+        }
+        .go {
+          width: 34px;
+          height: 34px;
+          top: 10px;
+          right: 10px;
+          font-size: 12px;
+        }
+        .pl {
+          top: 10px;
+          left: 10px;
         }
       }
 
-      /* ============================================================
-       RESPONSIVE
-    ============================================================ */
-      @media (max-width: 1100px) {
-        .hero {
-          grid-template-columns: 1fr;
-          padding: 3rem 4rem;
-          gap: 0;
+      .tabbar {
+        display: none;
+      }
+
+      @media (max-width: 640px) {
+        .logo b {
+          font-size: 18px;
         }
-        .hero-right {
+        .logo img {
+          width: 36px;
+          height: 36px;
+        }
+        main {
+          padding: calc(84px + env(safe-area-inset-top)) 12px
+            calc(76px + env(safe-area-inset-bottom));
+        }
+        .gallery {
+          flex-direction: column;
+          gap: 9px;
+        }
+        .ph {
+          flex: 1 1 0;
+          min-height: 0;
+          border-radius: 16px;
+          animation-delay: calc(var(--i) * 0.08s + 0.1s);
+        }
+        .cap {
+          display: flex;
+          align-items: baseline;
+          gap: 8px;
+          padding: 10px 14px;
+        }
+        .cap em {
+          font-size: 20px;
+        }
+        .cap b {
+          font-size: 22px;
+          margin-top: 0;
+        }
+        .go {
+          top: 50%;
+          right: 12px;
+          width: 32px;
+          height: 32px;
+          margin-top: -16px;
+        }
+        .pl {
           display: none;
         }
-        .hero-title {
-          font-size: clamp(7rem, 16vw, 12rem);
+        .tabbar {
+          display: flex;
+          position: fixed;
+          inset: auto 0 0;
+          z-index: 55;
+          background: rgba(255, 255, 255, 0.94);
+          backdrop-filter: blur(16px);
+          border-top: 1px solid var(--line);
+          box-shadow: 0 -8px 30px rgba(204, 0, 0, 0.08);
+          padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+        }
+        .tabbar a {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 3px;
+          padding: 7px 4px;
+          border-radius: 12px;
+          color: var(--mut);
+          font-size: 12px;
+          font-weight: 600;
+          transition: 0.3s var(--ease);
+        }
+        .tabbar i {
+          font-size: 19px;
+          transition: transform 0.3s var(--ease);
+        }
+        .tabbar a:active i {
+          transform: scale(0.85);
+        }
+        .tabbar a.on {
+          color: var(--red);
+          background: rgba(204, 0, 0, 0.08);
         }
       }
-      @media (max-width: 900px) {
-        .top-links {
-          display: none;
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
         }
-        .top-bar,
-        .bottom-bar {
-          padding: 2rem 3rem;
-        }
-        .hero {
-          padding: 3rem;
-        }
-      }
-      @media (max-width: 600px) {
-        .top-bar {
-          padding: 1.8rem 2.2rem;
-        }
-        .hero {
-          padding: 2.5rem 2.2rem;
-        }
-        .hero-title {
-          font-size: clamp(6rem, 20vw, 10rem);
-        }
-        .bottom-bar {
-          padding: 1.8rem 2.2rem;
-          flex-wrap: wrap;
-          gap: 1.6rem;
-        }
-        .contact-strip {
-          gap: 2rem;
-        }
-        .contact-item span {
-          display: none;
-        }
-        .mob-nav-bar {
-          display: block;
-        }
-        .bottom-bar {
-          padding-bottom: 8rem;
-        }
-        body {
-          cursor: auto;
-        }
-        .cursor {
-          display: none;
+        .ph {
+          opacity: 1;
+          transform: none;
         }
       }
     </style>
   </head>
   <body>
-    <!-- ===== CUSTOM CURSOR ===== -->
-    <div class="cursor" id="cursor">
-      <div class="cursor-ring" id="cursorRing"></div>
-      <div class="cursor-dot" id="cursorDot"></div>
-    </div>
-
-    <!-- ===== PRELOADER ===== -->
-    <div class="preloader" id="preloader">
-      <div class="pl-logo">
-        <img
-          src="/sanphamxemay/image/banner/Logo_HEAD.png"
-          alt="HEAD"
-          class="pl-logo-img"
-        />
-        <div class="pl-brand">
-          HỆ THỐNG HEAD TRUNG HÙNG
-          <small>Cửa Hàng Bán Xe Và Dịch Vụ Do Honda Ủy Nhiệm</small>
+    <header>
+      <a href="/Trangchu/" class="logo">
+        <img src="/sanphamxemay/image/banner/Logo_HEAD.png" alt="HEAD" />
+        <div>
+          <b>Hệ thống HEAD <em>Trung Hùng</em></b
+          ><small>Cửa hàng bán xe và dịch vụ do Honda ủy nhiệm</small>
         </div>
-      </div>
-      <div class="pl-bar-wrap"><div class="pl-bar" id="plBar"></div></div>
-      <div class="pl-pct" id="plPct">Đang tải...</div>
-    </div>
+      </a>
+      <button
+        class="burger"
+        id="burger"
+        aria-label="Mở menu"
+        aria-expanded="false"
+        aria-controls="drawer"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </header>
 
-    <!-- ===== BACKGROUND ===== -->
-    <div class="bg-layer">
-      <div class="bg-mesh"></div>
-      <div class="bg-grid"></div>
-      <div class="bg-slash"></div>
-      <div class="bg-noise"></div>
-      <div class="particles" id="particles"></div>
-    </div>
+    <nav class="drawer" id="drawer" aria-label="Menu chính">
+      <button class="close" id="close" aria-label="Đóng menu">
+        <span></span><span></span>
+      </button>
+      <ul>
+        <li>
+          <a href="/sanphamxemay/"
+            >Sản phẩm <i class="fas fa-arrow-right"></i
+          ></a>
+        </li>
+        <li>
+          <a href="/dichvu/">Dịch vụ <i class="fas fa-arrow-right"></i></a>
+        </li>
+        <li>
+          <a href="/dichvu/sanphamphutung/"
+            >Phụ tùng <i class="fas fa-arrow-right"></i
+          ></a>
+        </li>
+        <li>
+          <a href="/laixeantoan/"
+            >Lái xe an toàn <i class="fas fa-arrow-right"></i
+          ></a>
+        </li>
+        <li>
+          <a href="/tintuc/">Tin tức <i class="fas fa-arrow-right"></i></a>
+        </li>
+        <li>
+          <a href="/cuahang/">Đại lý <i class="fas fa-arrow-right"></i></a>
+        </li>
+        <li>
+          <a href="/lienhe/">Liên hệ <i class="fas fa-arrow-right"></i></a>
+        </li>
+      </ul>
+      <a class="hot" href="tel:1900636712"
+        ><i class="fas fa-phone-alt"></i> 1900 636 712</a
+      >
+    </nav>
 
-    <!-- ===== PAGE ===== -->
-    <div class="page" id="page">
-      <!-- TOP BAR -->
-      <header class="top-bar">
-        <a href="/Trangchu/" class="logo">
-          <img
-            src="/sanphamxemay/image/banner/Logo_HEAD.png"
-            alt="HEAD"
-            class="logo-img"
-          />
-          <div class="logo-text">
-            <span class="logo-main">HỆ THỐNG HEAD <span>TRUNG HÙNG</span></span>
-            <span class="logo-sub"
-              >Cửa Hàng Bán Xe Và Dịch Vụ Do Honda Ủy Nhiệm</span
-            >
+    <main>
+      <div class="gallery">
+        <a class="ph" style="--i: 0" href="/Trangchu/" aria-label="Bán xe">
+          <div class="fb"><i class="fas fa-motorcycle"></i></div>
+          <picture
+            ><source
+              media="(max-width:640px)"
+              srcset="/sanphamxemay/Shmode/Shmode/picture/5.jpg" />
+            <img
+              src="/sanphamxemay/Shmode/Shmode/picture/3.jpg"
+              alt="Bán xe Honda chính hãng"
+              fetchpriority="high"
+              decoding="async"
+              onerror="this.closest('.ph').classList.add('noimg')"
+          /></picture>
+          <video
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-hidden="true"
+            data-d="/sanphamxemay/image/video/SHMODE2027.mp4"
+            data-m="/sanphamxemay/image/video/SHMODE2027.mp4"
+          ></video>
+          <span class="pl"><i class="fas fa-play"></i></span
+          ><span class="go"><i class="fas fa-arrow-right"></i></span>
+          <div class="cap">
+            <em
+              ><span class="n">+</span
+              ><span class="pls" aria-hidden="true"></span></em
+            ><b>Xe máy</b><small>Xem các sản phẩm xe máy Honda</small>
           </div>
         </a>
 
-        <ul class="top-links">
-          <li><a href="/sanphamxemay/">Sản phẩm</a></li>
-          <li><a href="/dichvu/sanphamphutung/">Phụ Tùng</a></li>
-          <li><a href="/tintuc/">Tin tức</a></li>
-          <li><a href="/cuahang/">Đại lý</a></li>
-          <li><a href="/lienhe/">Liên hệ</a></li>
-        </ul>
-
-        <a href="tel:1900636712" class="top-cta"
-          ><i class="fas fa-phone-alt"></i> Gọi ngay</a
-        >
-      </header>
-
-      <!-- HERO -->
-      <section class="hero">
-        <!-- LEFT -->
-        <div class="hero-left">
-          <div class="eyebrow">Honda Authorised Dealer · Chính Hãng 2026</div>
-
-          <h1 class="hero-title">
-            <span class="line"><span>HỆ</span></span>
-            <span class="line"><span>THỐNG</span></span>
-            <span class="line"><span class="accent">HEAD</span></span>
-          </h1>
-
-          <p class="hero-desc">
-            Đại lý Honda ủy nhiệm — mang đến trải nghiệm mua xe chính hãng, dịch
-            vụ bảo dưỡng chuẩn mực và chính sách bảo hành minh bạch tại Gia Lai,
-            Hà Nội & Sơn La.
-          </p>
-
-          <div class="hero-actions">
-            <a href="/Trangchu/" class="btn-primary">
-              Khám phá ngay <i class="fas fa-arrow-right"></i>
-            </a>
-            <a href="/sanphamxemay/" class="btn-ghost">
-              Xem sản phẩm <i class="fas fa-chevron-right"></i>
-            </a>
+        <a class="ph" style="--i: 1" href="/dichvu/" aria-label="Dịch vụ">
+          <div class="fb"><i class="fas fa-screwdriver-wrench"></i></div>
+          <picture
+            ><source
+              media="(max-width:640px)"
+              srcset="/gioithieu/image/SAUBANHANG.jpg" />
+            <img
+              src="/gioithieu/image/SAUBANHANG.jpg"
+              alt="Dịch vụ bảo dưỡng Honda"
+              decoding="async"
+              onerror="this.closest('.ph').classList.add('noimg')"
+          /></picture>
+          <video
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-hidden="true"
+            data-d="/sanphamxemay/image/banner/slide-dichvu-doc.mp4"
+            data-m="/sanphamxemay/image/banner/slide-dichvu-ngang.mp4"
+          ></video>
+          <span class="pl"><i class="fas fa-play"></i></span
+          ><span class="go"><i class="fas fa-arrow-right"></i></span>
+          <div class="cap">
+            <em
+              ><span class="n">+</span
+              ><span class="pls" aria-hidden="true"></span></em
+            ><b>Dịch vụ</b><small>Sửa chữa bảo dưỡng, kiểm tra định kỳ</small>
           </div>
-        </div>
+        </a>
 
-        <!-- RIGHT -->
-        <div class="hero-right">
-          <div class="ring-wrap">
-            <!-- Rings -->
-            <div class="ring ring-1"></div>
-            <div class="ring ring-2"></div>
-            <div class="ring ring-3"></div>
-
-            <!-- Center -->
-            <div class="logo-center">
-              <img
-                src="/sanphamxemay/image/banner/Logo_HEAD.png"
-                alt="HEAD Trung Hùng"
-              />
-              <span class="logo-center-text">HỆ THỐNG HEAD TRUNG HÙNG</span>
-            </div>
-
-            <!-- Dot grid -->
-            <div class="dot-grid" id="dotGrid"></div>
-
-            <!-- Floating stat badges -->
-            <div class="badge badge-1">
-              <span class="badge-num">20<em>+</em></span>
-              <span class="badge-label">Năm kinh nghiệm</span>
-            </div>
-            <div class="badge badge-2">
-              <span class="badge-num">50K<em>+</em></span>
-              <span class="badge-label">Khách hàng</span>
-            </div>
-            <div class="badge badge-3">
-              <span class="badge-num">12</span>
-              <span class="badge-label">Chi nhánh</span>
-            </div>
+        <a
+          class="ph"
+          style="--i: 2"
+          href="/dichvu/sanphamphutung/"
+          aria-label="Phụ tùng"
+        >
+          <div class="fb"><i class="fas fa-gears"></i></div>
+          <picture
+            ><source
+              media="(max-width:640px)"
+              srcset="/gioithieu/image/PHUTUNGNEW.png" />
+            <img
+              src="/gioithieu/image/PHUTUNGNEW.png"
+              alt="Phụ tùng Honda chính hãng"
+              decoding="async"
+              onerror="this.closest('.ph').classList.add('noimg')"
+          /></picture>
+          <video
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-hidden="true"
+            data-d="/sanphamxemay/image/video/PHUTUNG.mp4"
+            data-m="/sanphamxemay/image/video/PHUTUNG.mp4"
+          ></video>
+          <span class="pl"><i class="fas fa-play"></i></span
+          ><span class="go"><i class="fas fa-arrow-right"></i></span>
+          <div class="cap">
+            <em
+              ><span class="n">+</span
+              ><span class="pls" aria-hidden="true"></span></em
+            ><b>Phụ tùng</b
+            ><small>Các sản phẩm phụ tùng chính hãng Honda</small>
           </div>
-        </div>
-      </section>
+        </a>
 
-      <!-- BOTTOM BAR -->
-      <footer class="bottom-bar">
-        <div class="contact-strip">
-          <div class="contact-item">
-            <i class="fas fa-phone-alt"></i>
-            <a href="tel:1900636712"><span>1900 636 712</span></a>
+        <a
+          class="ph"
+          style="--i: 3"
+          href="/tintuc/tintuclxat/index.html"
+          aria-label="Lái xe an toàn"
+        >
+          <div class="fb"><i class="fas fa-helmet-safety"></i></div>
+          <picture
+            ><source
+              media="(max-width:640px)"
+              srcset="/gioithieu/image/LXAT.jpg" />
+            <img
+              src="/gioithieu/image/LXAT.jpg"
+              alt="Lái xe an toàn cùng Honda"
+              decoding="async"
+              onerror="this.closest('.ph').classList.add('noimg')"
+          /></picture>
+          <video
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-hidden="true"
+            data-d="/sanphamxemay/image/banner/slide-lxat-doc.mp4"
+            data-m="/sanphamxemay/image/banner/slide-lxat-ngang.mp4"
+          ></video>
+          <span class="pl"><i class="fas fa-play"></i></span
+          ><span class="go"><i class="fas fa-arrow-right"></i></span>
+          <div class="cap">
+            <em
+              ><span class="n">+</span
+              ><span class="pls" aria-hidden="true"></span></em
+            ><b>Lái xe an toàn</b><small>Tìm hiểu LXAT</small>
           </div>
-          <div class="contact-item">
-            <i class="fas fa-envelope"></i>
-            <a href="mailto:cr_mt@hungmanh.com.vn"
-              ><span>cr_mt@hungmanh.com.vn</span></a
-            >
+        </a>
+
+        <a
+          class="ph"
+          style="--i: 4"
+          href="/tintuc/tintuckhuyenmai/"
+          aria-label="Khuyến mãi"
+        >
+          <div class="fb"><i class="fas fa-tags"></i></div>
+          <picture
+            ><source
+              media="(max-width:640px)"
+              srcset="/gioithieu/image/KHUYENMAI.jpg" />
+            <img
+              src="/gioithieu/image/KHUYENMAI.jpg"
+              alt="Chương trình khuyến mãi Honda"
+              decoding="async"
+              onerror="this.closest('.ph').classList.add('noimg')"
+          /></picture>
+          <video
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-hidden="true"
+            data-d="/sanphamxemay/image/video/KHUYENMAI.mp4"
+            data-m="/sanphamxemay/image/video/KHUYENMAI.mp4"
+          ></video>
+          <span class="pl"><i class="fas fa-play"></i></span
+          ><span class="go"><i class="fas fa-arrow-right"></i></span>
+          <div class="cap">
+            <em
+              ><span class="n">+</span
+              ><span class="pls" aria-hidden="true"></span></em
+            ><b>Khuyến mãi</b><small>Xem ưu đãi</small>
           </div>
-          <div class="contact-item">
-            <i class="fas fa-clock"></i>
-            <span>7:30 – 17:30 · T2 – CN</span>
-          </div>
-        </div>
-
-        <div class="scroll-hint">
-          <div class="scroll-line"></div>
-          Cuộn để khám phá
-        </div>
-
-        <div class="socials">
-          <a
-            href="https://www.facebook.com/hethongheadtrunghung"
-            class="soc"
-            target="_blank"
-            rel="noopener"
-            aria-label="Facebook"
-            ><i class="fab fa-facebook-f"></i
-          ></a>
-          <a
-            href="https://www.youtube.com/@HethongHEADTrungHung"
-            class="soc"
-            target="_blank"
-            rel="noopener"
-            aria-label="YouTube"
-            ><i class="fab fa-youtube"></i
-          ></a>
-          <a
-            href="https://www.instagram.com/hethongheadtrunghung"
-            class="soc"
-            target="_blank"
-            rel="noopener"
-            aria-label="Instagram"
-            ><i class="fab fa-instagram"></i
-          ></a>
-          <a
-            href="https://www.tiktok.com/@hethongheadtrunghung"
-            class="soc"
-            target="_blank"
-            rel="noopener"
-            aria-label="TikTok"
-            ><i class="fab fa-tiktok"></i
-          ></a>
-        </div>
-      </footer>
-    </div>
-    <!-- /page -->
-
-    <!-- Mobile Nav -->
-    <nav class="mob-nav-bar">
-      <div class="mnb">
-        <a href="/Trangchu/" class="mnb-a"
-          ><i class="fas fa-home"></i><span>Trang chủ</span></a
-        >
-        <a href="/sanphamxemay/" class="mnb-a"
-          ><i class="fas fa-motorcycle"></i><span>Sản phẩm</span></a
-        >
-        <a href="/tintuc/tintuckhuyenmai/" class="mnb-a"
-          ><i class="fas fa-gift"></i><span>Ưu đãi</span></a
-        >
-        <a href="/cuahang/" class="mnb-a"
-          ><i class="fas fa-map-marker-alt"></i><span>Đại lý</span></a
-        >
-        <a href="/lienhe/" class="mnb-a"
-          ><i class="fas fa-phone-alt"></i><span>Liên hệ</span></a
-        >
+        </a>
       </div>
+    </main>
+
+    <nav class="tabbar" aria-label="Menu nhanh">
+      <a class="on" href="/Trangchu/"><i class="fas fa-house"></i>Trang chủ</a>
+      <a href="/sanphamxemay/"><i class="fas fa-motorcycle"></i>Sản phẩm</a>
+      <a href="/tintuc/tintuckhuyenmai/"
+        ><i class="fas fa-gift"></i>Khuyến mãi</a
+      >
+      <a href="/cuahang/"><i class="fas fa-location-dot"></i>Đại lý</a>
     </nav>
 
     <script>
       (function () {
         "use strict";
-
-        /* ── PARTICLES ── */
-        const pContainer = document.getElementById("particles");
-        const colors = [
-          "rgba(204,0,0,0.6)",
-          "rgba(255,255,255,0.4)",
-          "rgba(204,0,0,0.3)",
-        ];
-        for (let i = 0; i < 28; i++) {
-          const d = document.createElement("div");
-          d.className = "p-dot";
-          const size = Math.random() * 3 + 1;
-          d.style.cssText = `
-        width:${size}px; height:${size}px;
-        left:${Math.random() * 100}%;
-        top:${Math.random() * 100}%;
-        background:${colors[Math.floor(Math.random() * colors.length)]};
-        animation-duration:${Math.random() * 14 + 8}s;
-        animation-delay:${Math.random() * 8}s;
-      `;
-          pContainer.appendChild(d);
+        /* menu: mở bằng 3 gạch – đóng bằng nút X, phím Esc hoặc bấm vào khoảng trắng */
+        var burger = document.getElementById("burger"),
+          drawer = document.getElementById("drawer"),
+          closeBtn = document.getElementById("close");
+        function setMenu(o) {
+          drawer.classList.toggle("open", o);
+          burger.setAttribute("aria-expanded", o);
+          burger.setAttribute("aria-label", o ? "Đóng menu" : "Mở menu");
+          (o ? closeBtn : burger).focus({ preventScroll: true });
         }
+        burger.addEventListener("click", function () {
+          setMenu(!drawer.classList.contains("open"));
+        });
+        closeBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          setMenu(false);
+        });
+        drawer.addEventListener("click", function (e) {
+          if (e.target.closest(".close")) return;
+          setMenu(
+            false,
+          ); /* bấm link thì chuyển trang, bấm chỗ trống thì đóng */
+        });
+        window.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && drawer.classList.contains("open"))
+            setMenu(false);
+        });
 
-        /* ── DOT GRID ── */
-        const dg = document.getElementById("dotGrid");
-        if (dg) {
-          for (let i = 0; i < 36; i++) {
-            const s = document.createElement("span");
-            dg.appendChild(s);
+        /* video: hover (máy tính) / tự luân phiên (cảm ứng) */
+        var cards = [].slice.call(document.querySelectorAll(".ph")),
+          mobile = matchMedia("(max-width:640px)"),
+          canHover = matchMedia("(hover:hover) and (pointer:fine)").matches,
+          off =
+            matchMedia("(prefers-reduced-motion:reduce)").matches ||
+            (navigator.connection && navigator.connection.saveData);
+        function vid(c) {
+          return c.querySelector("video");
+        }
+        function play(c) {
+          var v = vid(c);
+          if (!v || off) return;
+          var s = mobile.matches ? v.dataset.m : v.dataset.d;
+          if (v.getAttribute("src") !== s) {
+            v.src = s;
+            v.load();
           }
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
         }
-
-        /* ── PRELOADER ── */
-        const preloader = document.getElementById("preloader");
-        const page = document.getElementById("page");
-        const plPct = document.getElementById("plPct");
-
-        let pct = 0;
-        const pctInterval = setInterval(() => {
-          pct = Math.min(pct + Math.floor(Math.random() * 12 + 4), 100);
-          if (plPct) plPct.textContent = pct + "%";
-          if (pct >= 100) {
-            clearInterval(pctInterval);
-            setTimeout(() => {
-              preloader.classList.add("done");
-              page.classList.add("visible");
-            }, 300);
+        function stop(c) {
+          var v = vid(c);
+          if (!v) return;
+          v.pause();
+          c.classList.remove("playing");
+          try {
+            v.currentTime = 0;
+          } catch (e) {}
+        }
+        cards.forEach(function (c) {
+          var v = vid(c);
+          v.addEventListener("playing", function () {
+            c.classList.add("playing");
+          });
+          v.addEventListener("error", function () {
+            c.classList.remove("playing");
+          });
+          if (canHover) {
+            c.addEventListener("mouseenter", function () {
+              play(c);
+            });
+            c.addEventListener("mouseleave", function () {
+              stop(c);
+            });
+            c.addEventListener("focus", function () {
+              play(c);
+            });
+            c.addEventListener("blur", function () {
+              stop(c);
+            });
           }
-        }, 80);
-
-        /* ── CUSTOM CURSOR ── */
-        const cursorRing = document.getElementById("cursorRing");
-        const cursorDot = document.getElementById("cursorDot");
-        let mx = 0,
-          my = 0,
-          rx = 0,
-          ry = 0;
-
-        document.addEventListener("mousemove", (e) => {
-          mx = e.clientX;
-          my = e.clientY;
-          cursorDot.style.left = mx + "px";
-          cursorDot.style.top = my + "px";
         });
-
-        function animRing() {
-          rx += (mx - rx) * 0.1;
-          ry += (my - ry) * 0.1;
-          cursorRing.style.left = rx + "px";
-          cursorRing.style.top = ry + "px";
-          requestAnimationFrame(animRing);
+        if (!canHover && !off) {
+          var i = 0,
+            t;
+          function tick() {
+            cards.forEach(stop);
+            play(cards[i]);
+            i = (i + 1) % cards.length;
+          }
+          function start() {
+            clearInterval(t);
+            tick();
+            t = setInterval(tick, 5000);
+          }
+          document.addEventListener("visibilitychange", function () {
+            if (document.hidden) {
+              clearInterval(t);
+              cards.forEach(stop);
+            } else start();
+          });
+          start();
         }
-        animRing();
-
-        document.querySelectorAll("a, button, .badge").forEach((el) => {
-          el.addEventListener("mouseenter", () =>
-            document.body.classList.add("hovering"),
-          );
-          el.addEventListener("mouseleave", () =>
-            document.body.classList.remove("hovering"),
-          );
-        });
-
-        /* ── REDIRECT on main CTA scroll ── */
-        // Optional: scroll wheel / swipe → go to main page
-        let hasRedirected = false;
-        function doRedirect() {
-          if (hasRedirected) return;
-          hasRedirected = true;
-          // fade out and navigate
-          page.style.opacity = "0";
-          page.style.transition = "opacity 0.6s ease";
-          setTimeout(() => {
-            window.location.href = "/Trangchu/";
-          }, 600);
-        }
-
-        // Mouse wheel
-        window.addEventListener(
-          "wheel",
-          (e) => {
-            if (e.deltaY > 30) doRedirect();
-          },
-          { passive: true },
-        );
-
-        // Touch swipe up
-        let touchY = 0;
-        window.addEventListener(
-          "touchstart",
-          (e) => {
-            touchY = e.touches[0].clientY;
-          },
-          { passive: true },
-        );
-        window.addEventListener(
-          "touchend",
-          (e) => {
-            if (touchY - e.changedTouches[0].clientY > 50) doRedirect();
-          },
-          { passive: true },
-        );
-
-        // Keyboard arrows
-        window.addEventListener("keydown", (e) => {
-          if (["ArrowDown", "Space", "Enter"].includes(e.key)) doRedirect();
-        });
       })();
     </script>
   </body>
